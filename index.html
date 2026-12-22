@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소화기센터 보험심사 도우미</title>
+<meta name="description" content="소화기 내시경 시술·치료재료 보험 산정 기준과 심평원 심의사례 검색">
+<meta name="theme-color" content="#00a86b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="보험심사">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#08100c;--mut:#4b5751;--line:#dce5e0;--soft:#f1f6f3;--em:#00a86b;--pk:#ffd6e0;--pkk:#5c0f24;--blk:#04140d}
+@media (prefers-color-scheme:dark){:root{--bg:#04140d;--ink:#e6f3ec;--mut:#a2b8ad;--line:#1d3b2d;--soft:#0a2319;--pk:#3e1a25;--pkk:#ffd6e0}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<style>
+.top{background:var(--em);color:var(--blk);padding-top:max(20px,env(safe-area-inset-top))}
+.top h1{font-weight:800;font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
+.hrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-bottom:18px}
+.hrow p{margin:0;font-size:15px;font-weight:700}
+.hb{background:var(--blk);color:#fff;border:0;border-radius:12px;padding:9px 16px;min-height:44px;font-weight:800;font-size:15px;text-decoration:none;display:inline-flex;align-items:center}
+.hb.alt{background:none;color:var(--blk);border:2px solid var(--blk)}
+</style>
+<div class="wrap">
+<h1>소화기센터<br>보험심사 도우미</h1>
+<div class="hrow"><p id="stat">자료를 불러오는 중…</p><button class="hb" id="inst" type="button" hidden>앱 설치</button><button class="hb alt" id="how" type="button" hidden>홈 화면에 추가하는 법</button></div>
+</div>
+</header>
+
+<div class="warn">
+<style>
+.warn{background:var(--pk);color:var(--pkk);font-size:14.5px;font-weight:600}
+.warn .wrap{padding-top:10px;padding-bottom:10px}
+#howbox{margin-top:8px}
+#howbox ol{margin:4px 0 0;padding-left:20px}
+</style>
+<div class="wrap">공개된 고시·심의사례를 정리한 참고 자료입니다. 청구 전에 원문과 보험심사팀 확인이 필요합니다.
+<div id="howbox" hidden><b>홈 화면에 추가하기</b><ol><li>아이폰: Safari에서 이 주소를 연 뒤 아래쪽 공유 버튼(네모에 위 화살표) → "홈 화면에 추가"</li><li>안드로이드: Chrome에서 오른쪽 위 ⋮ → "홈 화면에 추가" 또는 "앱 설치"</li></ol></div>
+</div>
+</div>
+
+<main class="wrap find">
+<style>
+.find{display:grid;grid-template-columns:minmax(0,1fr);gap:0 36px;padding-block:20px 48px}
+@media(min-width:960px){.find{grid-template-columns:250px minmax(0,1fr)}.side{position:sticky;top:16px;align-self:start}.cats{flex-direction:column;overflow:visible!important}.cats button{text-align:left}}
+#s{width:100%;font-size:17px;padding:13px 14px;border:2px solid var(--ink);border-radius:14px;background:var(--bg);-webkit-appearance:none;appearance:none}
+.cats{display:flex;gap:8px;padding:12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cats button{flex:none;display:flex;justify-content:space-between;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;background:var(--bg);font-size:15px}
+.cats button small{color:var(--mut)}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cats button[aria-pressed=true] small{color:inherit}
+.opt{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
+.opt input{width:20px;height:20px}
+.lhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:6px 0 8px;border-bottom:3px solid var(--ink)}
+#count{font-weight:800;font-size:17px}
+.ai{font-size:14.5px;color:var(--mut)}
+.ai a{color:inherit;font-weight:700}
+.row{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 4px;min-height:44px}
+.row:hover{background:var(--soft)}
+.path{display:block;font-size:13px;color:var(--mut)}
+.rt{display:block;font-weight:800;font-size:16.5px;margin:2px 0;line-height:1.4}
+.rb{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:14.5px;white-space:pre-line}
+.badge{display:inline-block;font-size:12.5px;font-weight:800;padding:0 8px;border-radius:6px;margin-left:6px;background:var(--pk);color:var(--pkk);vertical-align:2px}
+.badge.off{background:var(--line);color:var(--mut)}
+.row.off .rt{text-decoration:line-through}
+#more{margin:16px 0;background:none;border:2px solid var(--ink);border-radius:12px;padding:10px 20px;min-height:48px;font-weight:700}
+.empty{padding:28px 0;color:var(--mut)}
+</style>
+<div class="side">
+<label class="sr" for="s">자료 검색</label>
+<input id="s" type="search" placeholder="검색: ESD 지혈겸자, 자770, 스텐트 2개…" autocomplete="off" enterkeyhint="search">
+<div class="cats" id="cats" role="group" aria-label="분류"></div>
+<label class="opt"><input type="checkbox" id="old"> 폐지된 항목도 보기</label>
+</div>
+<div>
+<div class="lhead"><span id="count">0건</span><span class="ai">애매하면 <a href="https://claude.ai/artifact/4kFtib1uzaH4JLewLyjpPk" target="_blank" rel="noopener">AI에게 묻기</a> (초대받은 Claude 계정)</span></div>
+<div id="list"><p class="empty">자료를 불러오는 중…</p></div>
+<button id="more" type="button" hidden>더 보기</button>
+</div>
+</main>
+
+<footer class="foot">
+<style>
+.foot{background:var(--blk);color:#cfe3d8;font-size:14px}
+.foot .wrap{padding-top:22px;padding-bottom:max(28px,env(safe-area-inset-bottom));display:grid;gap:8px}
+.foot b{color:#fff}
+</style>
+<div class="wrap">
+<div><b>자료 출처</b> — 심평원 보험인정기준(고시·행정해석·심사지침·공개심의사례), 요양급여의 적용기준 및 방법에 관한 세부사항(2026년 7월판)과 약제 세부사항, 행위·치료재료 목록 고시(제2026-240·246·252호), 청구방법·부당사례·자율점검 책자.</div>
+<div>한 번 연 뒤에는 인터넷이 없어도 열립니다. 인터넷이 되면 새 자료를 자동으로 받아 옵니다.</div>
+</div>
+</footer>
+
+<dialog id="dv" aria-labelledby="dv-t">
+<style>
+dialog{border:0;border-radius:18px;padding:0;width:min(760px,94vw);max-height:88vh;background:var(--bg);color:var(--ink);box-shadow:0 24px 70px #0007}
+dialog::backdrop{background:#04140daa}
+.dh{background:var(--em);color:var(--blk);padding:16px 20px;display:flex;gap:12px;justify-content:space-between;align-items:start}
+.dh h2{margin:0;font-size:21px;line-height:1.3}
+.dh small{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.x{flex:none;background:var(--blk);color:#fff;border:0;border-radius:10px;width:44px;height:44px;font-size:22px;line-height:1}
+.dbody{padding:18px 20px 22px;overflow:auto;max-height:calc(88vh - 90px)}
+#dv-b{white-space:pre-wrap;line-height:1.75}
+.meta{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mut);display:grid;gap:4px}
+.meta a{color:inherit}
+.cp{margin-top:14px;border:1.5px solid var(--ink);background:none;border-radius:10px;padding:8px 16px;min-height:44px;font-weight:700}
+</style>
+<div class="dh"><div><small id="dv-p"></small><h2 id="dv-t"></h2></div><button class="x" type="button" data-close aria-label="닫기">×</button></div>
+<div class="dbody"><div id="dv-b"></div><div class="meta" id="dv-m"></div><button class="cp" id="dv-c" type="button">내용 복사</button></div>
+</dialog>
+
+<script src="xlsx.mini.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const dot=s=>s?String(s).replace(/-/g,'.')+'.':'';
+let ITEMS=[],BYID=new Map(),CATS=[],IDX=null,DF=new Map(),loaded=false;
+const st={q:'',cat:'전체',old:false,limit:60};
+
+/* ---------- 검색: 낱말을 두 글자씩 쪼개 비교하고, 같은 뜻 낱말을 함께 찾습니다 ---------- */
+const SYN=[['esd','점막하박리','점막하 박리','박리술'],['emr','점막절제'],['폴립','용종','polyp'],['ercp','역행성','담췌관'],['est','유두괄약근','괄약근절개'],['epbd','유두풍선'],['지혈','출혈','클립','clip'],['스텐트','stent'],['진정','수면','프로포폴','propofol','미다졸람','midazolam','마취'],['헬리코박터','제균','pylori','clo'],['재료','치료재료','악세사리','재료대'],['knife','나이프','칼'],['정맥류','evl','결찰','evs'],['위루','peg'],['eus','초음파내시경','경벽배액'],['이물','이물제거'],['확장','풍선확장','bougie','협착'],['결석','바스켓','basket','쇄석'],['캡슐','소장'],['상급종합','qs','종별'],['검진','건강검진'],['병리','조직검사','생검','biopsy'],['실패','중단','그만','못 하','못하','전환','포기'],['재시술','다시','재시행','15일'],['비율','50%','70%','100%','제2의 수술'],['약','약제','ppi','주사']];
+const toks=s=>{s=String(s||'').toLowerCase().replace(/([a-z0-9])([가-힣])/g,'$1 $2').replace(/([가-힣])([a-z0-9])/g,'$1 $2').replace(/[^\p{L}\p{N}%]+/gu,' ').trim();const g=new Set();for(const w of s.split(' ')){if(!w)continue;if(/^[a-z0-9%]+$/.test(w)||w.length<2){g.add(w);continue}for(let i=0;i<w.length-1;i++)g.add(w.slice(i,i+2))}return g};
+const expand=q=>{const l=q.toLowerCase();const a=[];for(const grp of SYN)if(grp.some(t=>l.includes(t)))a.push(...grp);return q+' '+a.join(' ')};
+function buildIndex(){DF=new Map();IDX=ITEMS.map(it=>{const t=toks(it.title),s=toks(it.cat+' '+it.sec),b=toks(it.body+' '+it.src);for(const g of new Set([...t,...s,...b]))DF.set(g,(DF.get(g)||0)+1);return{it,t,s,b,raw:(it.title+it.body+it.src).toLowerCase().replace(/\s+/g,'')}})}
+function score(q){if(!IDX)return[];const qs=toks(expand(q)),N=ITEMS.length||1,raw=q.toLowerCase().replace(/\s+/g,'');return IDX.map(x=>{let sc=0;for(const g of qs){const d=DF.get(g);if(!d)continue;const w=Math.log(1+N/d);if(x.t.has(g))sc+=3*w;if(x.s.has(g))sc+=1.5*w;if(x.b.has(g))sc+=w}if(raw.length>=2&&x.raw.includes(raw))sc+=20;return{it:x.it,sc}}).filter(r=>r.sc>0).sort((a,b)=>b.sc-a.sc)}
+
+/* ---------- 자료 읽기: data.xlsx 의 "자료" 시트 ---------- */
+const S=v=>String(v??'').trim();
+async function load(){
+  try{
+    const r=await fetch('data.xlsx',{cache:'no-cache'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const wb=XLSX.read(new Uint8Array(await r.arrayBuffer()),{type:'array'});
+    const sh=wb.Sheets['자료']||wb.Sheets[wb.SheetNames[0]];
+    const rows=XLSX.utils.sheet_to_json(sh,{defval:'',raw:false,dateNF:'yyyy-mm-dd'});
+    const seen=new Set();
+    ITEMS=rows.map((r,i)=>{
+      let id=S(r['번호'])||('r'+(i+2));if(seen.has(id))id=id+'-'+(i+2);seen.add(id);
+      const st=S(r['상태']);
+      return{id,cat:S(r['분류']),sec:S(r['세부분류']),title:S(r['제목']),body:S(r['내용']),src:S(r['근거']),status:['예정','폐지'].includes(st)?st:'현행',eff:S(r['적용일']),links:S(r['링크']).split(/\s+/).filter(u=>u.startsWith('https://')),ord:Number(S(r['순서']))||1e6+i,updated:S(r['수정일'])};
+    }).filter(i=>i.cat&&i.title&&i.body);
+    ITEMS.sort((a,b)=>a.ord-b.ord);
+    BYID=new Map(ITEMS.map(i=>[i.id,i]));
+    CATS=[];for(const i of ITEMS)if(!CATS.includes(i.cat))CATS.push(i.cat);
+    buildIndex();loaded=true;
+    const last=ITEMS.reduce((m,i)=>i.updated>m?i.updated:m,'');
+    $('#stat').textContent='자료 '+ITEMS.filter(i=>i.status!=='폐지').length+'건 · 기준일 '+(dot(last)||'—')+(navigator.onLine===false?' · 오프라인':'');
+    renderCats();renderList();
+  }catch(e){
+    $('#stat').textContent='자료를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 열어 주세요.';
+    $('#list').replaceChildren(el('p','empty','data.xlsx를 읽지 못했습니다 ('+(e&&e.message||'오류')+').'));
+  }
+}
+
+/* ---------- 목록 ---------- */
+function filtered(){
+  let list;
+  if(st.q.trim()){const r=score(st.q);const max=r[0]?.sc||0;list=r.filter(x=>x.sc>=max*.25).map(x=>x.it)}else list=ITEMS.slice();
+  if(st.cat!=='전체')list=list.filter(i=>i.cat===st.cat);
+  if(!st.old)list=list.filter(i=>i.status!=='폐지');
+  return list;
+}
+function renderCats(){
+  const base=ITEMS.filter(i=>st.old||i.status!=='폐지');
+  $('#cats').replaceChildren(...['전체',...CATS].map(c=>{const b=el('button');b.type='button';b.dataset.cat=c;b.setAttribute('aria-pressed',String(st.cat===c));b.append(el('span',null,c),el('small',null,String(c==='전체'?base.length:base.filter(i=>i.cat===c).length)));return b}));
+}
+function rowFor(it){
+  const b=el('button','row'+(it.status==='폐지'?' off':''));b.type='button';b.dataset.id=it.id;
+  b.append(el('span','path',it.cat+(it.sec?' › '+it.sec:'')));
+  const t=el('span','rt',it.title);
+  if(it.status!=='현행')t.append(el('span','badge'+(it.status==='폐지'?' off':''),it.status+(it.eff?' '+dot(it.eff):'')));
+  b.append(t,el('span','rb',it.body));
+  return b;
+}
+function renderList(){
+  if(!loaded)return;
+  const list=filtered();
+  $('#list').replaceChildren(...list.slice(0,st.limit).map(rowFor));
+  if(!list.length)$('#list').append(el('p','empty','찾는 항목이 없어요. 다른 낱말로 검색하거나 분류를 "전체"로 바꿔 보세요.'));
+  $('#count').textContent=(st.cat==='전체'?'':st.cat+' · ')+list.length+'건';
+  $('#more').hidden=list.length<=st.limit;
+}
+let tm;$('#s').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=e.target.value;st.limit=60;renderList()},120)});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.cat;st.limit=60;renderCats();renderList()});
+$('#old').addEventListener('change',e=>{st.old=e.target.checked;renderCats();renderList()});
+$('#more').addEventListener('click',()=>{st.limit+=60;renderList()});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.row');if(b)openItem(b.dataset.id)});
+
+/* ---------- 항목 보기 ---------- */
+const dv=$('#dv');let cur=null;
+function openItem(id){
+  const it=BYID.get(id);if(!it)return;cur=it;
+  $('#dv-p').textContent=it.cat+(it.sec?' › '+it.sec:'');
+  $('#dv-t').textContent=it.title;
+  $('#dv-b').textContent=it.body;
+  const m=$('#dv-m');m.replaceChildren();
+  if(it.src)m.append(el('div',null,'근거: '+it.src));
+  m.append(el('div',null,'상태: '+it.status+(it.eff?' · 적용일 '+dot(it.eff):'')+(it.updated?' · 수정 '+dot(it.updated):'')+' · 번호 '+it.id));
+  for(const u of it.links){const a=el('a',null,u.length>70?u.slice(0,69)+'…':u);a.href=u;a.target='_blank';a.rel='noopener';m.append(a)}
+  $('#dv-c').textContent='내용 복사';
+  if(!dv.open)dv.showModal();
+}
+dv.addEventListener('click',e=>{if(e.target===dv||e.target.closest('[data-close]'))dv.close()});
+$('#dv-c').addEventListener('click',async()=>{if(!cur)return;try{await navigator.clipboard.writeText(cur.title+'\n'+cur.body+(cur.src?'\n근거: '+cur.src:''));$('#dv-c').textContent='복사했어요'}catch(e){$('#dv-c').textContent='복사가 막혔어요'}});
+
+/* ---------- 설치 ---------- */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let promptEv=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEv=e;$('#inst').hidden=false;$('#how').hidden=true});
+$('#inst').addEventListener('click',async()=>{if(!promptEv)return;promptEv.prompt();try{await promptEv.userChoice}catch(e){}promptEv=null;$('#inst').hidden=true});
+if(!standalone){$('#how').hidden=false}
+$('#how').addEventListener('click',()=>{$('#howbox').hidden=!$('#howbox').hidden});
+addEventListener('appinstalled',()=>{$('#inst').hidden=true;$('#how').hidden=true});
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+
+load();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "소화기센터 보험심사 도우미",
+  "short_name": "보험심사",
+  "description": "소화기 내시경 시술·치료재료 보험 산정 기준과 심평원 심의사례 검색",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00a86b",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
